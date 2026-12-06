@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma calculatrice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="calculatrice">
+        <h1>Ma calculatrice</h1>
+        <input id="nombre1" type="number" placeholder="Premier nombre">
+        <input id="nombre2" type="number" placeholder="Deuxième nombre">
+        <select id="operation">
+            <option value="addition">Addition</option>
+            <option value="soustraction">Soustraction</option>
+            <option value="multiplication">Multiplication</option>
+            <option value="division">Division</option>
+        </select>
+        <button id="calculer">Calculer</button>
+        <p id="resultat">Résultat :</p>
+    </main>
+    <script type="module">
+        import { addition, soustraction, multiplication, division }
+            from "./src/calcul.js";
+
+        document.getElementById("calculer").addEventListener("click", () => {
+            const a = Number(document.getElementById("nombre1").value);
+            const b = Number(document.getElementById("nombre2").value);
+            const op = document.getElementById("operation").value;
+            const fonctions = { addition, soustraction, multiplication, division };
+            try {
+                const resultat = fonctions[op](a, b);
+                document.getElementById("resultat").textContent = "Résultat : " + resultat;
+            } catch (erreur) {
+                document.getElementById("resultat").textContent = erreur.message;
+            }
+        });
+    </script>
+</body>
+
+</html>
